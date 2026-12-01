@@ -17,47 +17,26 @@ if (!code) {
         .then(data => {
 
             if (!data.found) {
-
                 statusBox.innerHTML = "❌ الكود غير موجود";
-
                 return;
             }
 
             statusBox.innerHTML = "✅ تم التحقق بنجاح";
 
             document.getElementById("productName").textContent =
-                data.product || "-";
+                data.product;
 
             document.getElementById("codeValue").textContent =
-                data.code || "-";
+                data.code;
 
             document.getElementById("modelValue").textContent =
-                data.model || "-";
+                data.model;
 
             document.getElementById("countValue").textContent =
-                data.verifyCount || "0";
+                data.verifyCount;
 
             document.getElementById("statusValue").textContent =
-                data.status === "Active"
-                ? "منتج أصلي"
-                : data.status;
-
-            if (data.image) {
-
-                let imageUrl = data.image;
-
-                if (imageUrl.includes("drive.google.com/file/d/")) {
-
-                    const fileId =
-                        imageUrl.split("/d/")[1].split("/")[0];
-
-                    imageUrl =
-                        `https://drive.google.com/uc?export=view&id=${fileId}`;
-                }
-
-                document.getElementById("productImage").src =
-                    imageUrl;
-            }
+                data.status;
 
         })
         .catch(error => {
@@ -67,5 +46,4 @@ if (!code) {
             statusBox.innerHTML =
                 "⚠️ تعذر الاتصال بخدمة التحقق";
         });
-
 }
