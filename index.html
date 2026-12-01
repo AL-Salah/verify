@@ -1,57 +1,66 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Al‑Salah Verification</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <link rel="stylesheet" href="css/style.css">
+<title>Al-Salah Verification</title>
+
+<link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
-  <div class="background"></div>
-
-  <div class="container">
+<div class="container">
 
     <img src="assets/ALSALAH-LOGO.jpg" class="logo" alt="Al-Salah">
 
     <div class="card">
 
-      <div class="status">
-        ✅ تم التحقق بنجاح
-      </div>
-
-      <img src="assets/mage.jpg" class="product-image" alt="Watch">
-
-      <h1>Al‑Salah Prayer Watch</h1>
-
-      <div class="info">
-        <div class="item">
-          <span>الكود</span>
-          <strong>EDEB6235</strong>
+        <div class="status" id="verifyStatus">
+            جاري التحقق...
         </div>
 
-        <div class="item">
-          <span>الموديل</span>
-          <strong>AL‑3372C</strong>
-        </div>
+        <img
+            id="productImage"
+            src="assets/mage.jpg"
+            class="product-image"
+            alt="Product"
+        >
 
-        <div class="item">
-          <span>الحالة</span>
-          <strong class="active">منتج أصلي</strong>
-        </div>
+        <h1 id="productName">
+            Al-Salah Prayer Watch
+        </h1>
 
-        <div class="item">
-          <span>عدد مرات التحقق</span>
-          <strong>1</strong>
+        <div class="info">
+
+            <div class="item">
+                <span>الكود</span>
+                <strong id="codeValue">...</strong>
+            </div>
+
+            <div class="item">
+                <span>الموديل</span>
+                <strong id="modelValue">...</strong>
+            </div>
+
+            <div class="item">
+                <span>الحالة</span>
+                <strong id="statusValue" class="active">...</strong>
+            </div>
+
+            <div class="item">
+                <span>عدد مرات التحقق</span>
+                <strong id="countValue">...</strong>
+            </div>
+
         </div>
-      </div>
 
     </div>
 
-  </div>
+</div>
 
-  <script src="js/script.js"></script>
+<script src="js/script.js"></script>
 
 </body>
 </html>
