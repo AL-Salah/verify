@@ -1,0 +1,17 @@
+{
+  "EDEB6235": {
+    "product": "Al-Salah Prayer Watch",
+    "model": "AL-3372C",
+    "status": "Active",
+    "image": "assets/mage.jpg",
+    "verifyCount": 14
+  },
+
+  "TEST9999": {
+    "product": "Al-Salah Prayer Watch",
+    "model": "AL-1000",
+    "status": "Active",
+    "image": "assets/mage.jpg",
+    "verifyCount": 1
+  }
+}
