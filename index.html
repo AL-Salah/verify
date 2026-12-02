@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,110 +7,57 @@
 <title>Al-Salah Verification</title>
 
 <link rel="stylesheet" href="css/style.css">
-
-<style>
-body{
-    font-family: Arial, sans-serif;
-    background:#f5f5f5;
-    text-align:center;
-    margin:0;
-    padding:20px;
-}
-
-.container{
-    max-width:600px;
-    margin:auto;
-    background:#fff;
-    padding:25px;
-    border-radius:15px;
-    box-shadow:0 0 15px rgba(0,0,0,.1);
-}
-
-.logo{
-    max-width:180px;
-    margin-bottom:20px;
-}
-
-.product-image{
-    max-width:250px;
-    width:100%;
-    border-radius:10px;
-    margin:20px 0;
-}
-
-.verify-success{
-    color:#16a34a;
-    font-size:20px;
-    font-weight:bold;
-    margin-bottom:20px;
-}
-
-.info{
-    text-align:left;
-    margin-top:10px;
-    line-height:1.8;
-    font-size:16px;
-}
-
-.info p{
-    margin:10px 0;
-}
-
-.footer{
-    margin-top:30px;
-    color:#777;
-    font-size:14px;
-}
-</style>
-
 </head>
+
 <body>
 
 <div class="container">
 
     <img src="assets/ALSALAH-LOGO.jpg" class="logo" alt="Al-Salah">
 
-    <div id="verifyStatus" class="verify-success">
-        جاري التحقق...
-        <br>
-        Verifying Product...
-    </div>
+    <div class="card">
 
-    <img id="productImage" class="product-image" alt="Product Image">
+        <div class="status" id="verifyStatus">
+            جاري التحقق...
+            <br>
+            Verifying Product...
+        </div>
 
-    <div class="info">
+        <img
+            id="productImage"
+            src="assets/mage.jpg"
+            class="product-image"
+            alt="Product"
+        >
 
-        <p>
-            <strong>المنتج | Product:</strong>
-            <span id="productName"></span>
-        </p>
+        <h1 id="productName">
+            Al-Salah Prayer Watch
+        </h1>
 
-        <p>
-            <strong>الموديل | Model:</strong>
-            <span id="modelValue"></span>
-        </p>
+        <div class="info">
 
-        <p>
-            <strong>رمز التحقق | Verification Code:</strong>
-            <span id="codeValue"></span>
-        </p>
+            <div class="item">
+                <span>الكود | Verification Code</span>
+                <strong id="codeValue">...</strong>
+            </div>
 
-        <p>
-            <strong>الحالة | Status:</strong>
-            <span id="statusValue"></span>
-        </p>
+            <div class="item">
+                <span>الموديل | Model</span>
+                <strong id="modelValue">...</strong>
+            </div>
 
-        <p>
-            <strong>عدد مرات التحقق | Verification Count:</strong>
-            <span id="countValue"></span>
-        </p>
+            <div class="item">
+                <span>الحالة | Status</span>
+                <strong id="statusValue" class="active">...</strong>
+            </div>
 
-    </div>
+            <div class="item">
+                <span>عدد مرات التحقق | Verification Count</span>
+                <strong id="countValue">...</strong>
+            </div>
 
-    <div class="footer">
-        © Al-Salah Prayer Watch
-        <br>
-        Product Authentication System
+        </div>
+
     </div>
 
 </div>
