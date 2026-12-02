@@ -4,9 +4,11 @@ const code = params.get("code");
 const statusBox = document.getElementById("verifyStatus");
 
 const API_URL = "https://script.google.com/macros/s/AKfycbxbEfJoDeBSFEs9nyNe2TdZFQZ2cDsNh7F52Spb9iJWTT4phSJYcygP-fE85rcQOls5/exec";
+
 if (!code) {
     statusBox.innerHTML = "⚠️ لا يوجد كود تحقق";
 } else {
+
     fetch(`${API_URL}?code=${encodeURIComponent(code)}`)
         .then(response => response.json())
         .then(product => {
@@ -18,9 +20,14 @@ if (!code) {
 
             statusBox.innerHTML = "✅ تم التحقق بنجاح";
 
-            document.getElementById("productName").textContent = product.product;
-            document.getElementById("codeValue").textContent = product.code;
-            document.getElementById("modelValue").textContent = product.model;
+            document.getElementById("productName").textContent =
+                product.product;
+
+            document.getElementById("codeValue").textContent =
+                product.code;
+
+            document.getElementById("modelValue").textContent =
+                product.model;
 
             document.getElementById("statusValue").textContent =
                 product.status === "Active"
@@ -30,8 +37,15 @@ if (!code) {
             document.getElementById("countValue").textContent =
                 product.verifyCount;
 
+            // جلب الصورة تلقائياً من GitHub حسب اسم الموديل
             document.getElementById("productImage").src =
-                product.image;
+                `assets/${product.model}.jpg`;
+
+            // إظهار صورة افتراضية إذا لم توجد الصورة
+            document.getElementById("productImage").onerror = function () {
+                this.src = "assets/no-image.jpg";
+            };
+
         })
         .catch(error => {
             console.error("API Error:", error);
