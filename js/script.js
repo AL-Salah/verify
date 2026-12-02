@@ -3,13 +3,12 @@ const code = params.get("code");
 
 const statusBox = document.getElementById("verifyStatus");
 
-const API_URL = "https://script.google.com/macros/s/AKfycbxL2XCCtRyA7BzZUT_5VI-ZtZVeulqXJ1axsP3jqhXgZFtZDLmZaqFXt6ehRZJ-APMq/exec";
-
+const API_URL = "https://script.google.com/macros/s/AKfycbxbEfJoDeBSFEs9nyNe2TdZFQZ2cDsNh7F52Spb9iJWTT4phSJYcygP-fE85rcQOls5/exec";
 if (!code) {
     statusBox.innerHTML = "⚠️ لا يوجد كود تحقق";
 } else {
     fetch(`${API_URL}?code=${encodeURIComponent(code)}`)
-        .then(res => res.json())
+        .then(response => response.json())
         .then(product => {
 
             if (!product.found) {
@@ -28,12 +27,14 @@ if (!code) {
                     ? "منتج أصلي"
                     : product.status;
 
-            document.getElementById("countValue").textContent = product.verifyCount;
+            document.getElementById("countValue").textContent =
+                product.verifyCount;
 
-            document.getElementById("productImage").src = product.image;
+            document.getElementById("productImage").src =
+                product.image;
         })
         .catch(error => {
-            console.error(error);
+            console.error("API Error:", error);
             statusBox.innerHTML = "⚠️ خطأ في الاتصال بالخادم";
         });
 }
