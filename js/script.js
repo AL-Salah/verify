@@ -3,44 +3,45 @@ const code = params.get("code");
 
 const statusBox = document.getElementById("verifyStatus");
 
-fetch("products.json")
-  .then(res => res.json())
-  .then(products => {
+// ضع رابط Apps Script هنا
+const API_URL = "ضع_رابط_exec_هنا";
 
-    if (!code) {
-      statusBox.innerHTML = "⚠️ لا يوجد كود تحقق";
-      return;
-    }
+if (!code) {
+  statusBox.innerHTML = "⚠️ لا يوجد كود تحقق";
+} else {
+  fetch(`${API_URL}?code=${encodeURIComponent(code)}`)
+    .then(res => res.json())
+    .then(product => {
 
-    const product = products[code];
+      if (!product.found) {
+        statusBox.innerHTML = "❌ الكود غير موجود";
+        return;
+      }
 
-    if (!product) {
-      statusBox.innerHTML = "❌ الكود غير موجود";
-      return;
-    }
+      statusBox.innerHTML = "✅ تم التحقق بنجاح";
 
-    statusBox.innerHTML = "✅ تم التحقق بنجاح";
+      document.getElementById("productName").textContent =
+        product.product;
 
-    document.getElementById("productName").textContent =
-      product.product;
+      document.getElementById("codeValue").textContent =
+        product.code;
 
-    document.getElementById("codeValue").textContent =
-      code;
+      document.getElementById("modelValue").textContent =
+        product.model;
 
-    document.getElementById("modelValue").textContent =
-      product.model;
+      document.getElementById("statusValue").textContent =
+        product.status === "Active"
+          ? "منتج أصلي"
+          : product.status;
 
-    document.getElementById("statusValue").textContent =
-      product.status === "Active"
-        ? "منتج أصلي"
-        : product.status;
+      document.getElementById("countValue").textContent =
+        product.verifyCount;
 
-    document.getElementById("countValue").textContent =
-      product.verifyCount;
-
-    document.getElementById("productImage").src =
-      product.image;
-  })
-  .catch(() => {
-    statusBox.innerHTML = "⚠️ خطأ في تحميل البيانات";
-  });
+      document.getElementById("productImage").src =
+        product.image;
+    })
+    .catch(error => {
+      console.error(error);
+      statusBox.innerHTML = "⚠️ خطأ في الاتصال بالخادم";
+    });
+}
